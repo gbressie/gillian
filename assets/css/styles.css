@@ -1,0 +1,597 @@
+/* ========================================================================
+   GILLIAN — FLOATING PORTFOLIO
+   Editorial base, tuned toward a dreamy / surreal / cloud-like mood.
+   ======================================================================== */
+
+:root {
+  /* paper + ink, from the editorial system */
+  --color-bg: #faf8f5;
+  --color-bg-deep: #f2ece3;
+  --color-ink: #b3b0dd;
+  --color-ink-soft: #b3b0dd;
+  --color-accent: #b45309;
+  --color-accent-soft: #d08a4a;
+
+  /* dreamy celestial palette: rose quartz, amethyst, celestine, and dreamy sky/pink tones */
+  --cloud-rose-quartz: #d4a8b8;
+  --cloud-amethyst: #c9a8d8;
+  --cloud-celestine: #a9c7d8;
+  --cloud-dreamy-pink: #e7b9c2;
+  --cloud-dreamy-blue: #b3c9dd;
+  --cloud-soft-lavender: #d4b8e0;
+  --cloud-pale-sky: #b8d4e8;
+
+  --rule-color: rgba(179, 176, 221, 0.2);
+
+  --font-display: 'Georgia', 'Iowan Old Style', 'Times New Roman', serif;
+  --font-body: 'Georgia', 'Iowan Old Style', 'Times New Roman', serif;
+
+  --container: min(1200px, 92vw);
+}
+
+/* ---------- RESET / BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.08rem);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* soft ambient atmosphere behind the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vw 38vw at 8% 10%, rgba(212, 168, 184, 0.22), transparent 70%),
+    radial-gradient(42vw 42vw at 92% 18%, rgba(179, 176, 221, 0.18), transparent 70%),
+    radial-gradient(40vw 40vw at 20% 92%, rgba(169, 199, 216, 0.18), transparent 70%),
+    radial-gradient(36vw 36vw at 85% 85%, rgba(231, 185, 194, 0.18), transparent 70%);
+  filter: blur(6px);
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0 0 0.4em; color: var(--color-ink); }
+p { margin: 0 0 1em; color: var(--color-ink-soft); }
+a { color: var(--color-ink); text-decoration-color: rgba(179, 176, 221, 0.4); }
+a:hover { text-decoration-color: currentColor; }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: 0.9em;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--color-bg);
+  background: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  padding: 0.85em 1.6em;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.btn:hover { background: var(--color-accent); border-color: var(--color-accent); transform: translateY(-2px); }
+
+.rule { border: none; border-top: 1px solid var(--rule-color); margin: 0 auto; width: var(--container); }
+.rule.project-rule { margin: 3.5rem auto; }
+
+main, header.topbar, .site-footer { max-width: none; }
+
+/* ---------- TOP BAR ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1.1rem var(--container, 6vw);
+  padding-inline: max((100% - var(--container)) / 2, 1.2rem);
+  background: rgba(250, 248, 245, 0.78);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule-color);
+}
+.topbar-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(4rem, 6vw + 2rem, 8rem) 0 clamp(3rem, 5vw, 5rem);
+  overflow: visible;
+}
+.hero-cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  opacity: 0.55;
+  z-index: -1;
+}
+.hero-cloud--1 { width: 24vw; height: 24vw; top: -6%; right: 6%; background: radial-gradient(circle, var(--cloud-dreamy-pink), transparent 70%); animation: driftCloud 16s ease-in-out infinite; }
+.hero-cloud--2 { width: 18vw; height: 18vw; top: 40%; right: -4%; background: radial-gradient(circle, var(--cloud-pale-sky), transparent 70%); animation: driftCloud 20s ease-in-out infinite reverse; }
+.hero-cloud--3 { width: 14vw; height: 14vw; top: 70%; left: 2%; background: radial-gradient(circle, var(--cloud-rose-quartz), transparent 70%); animation: driftCloud 13s ease-in-out infinite; }
+@keyframes driftCloud { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(2vw, -3vw); } }
+
+.hero-name {
+  font-size: clamp(3.2rem, 5vw + 2rem, 8rem);
+  line-height: 0.95;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.hero-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 1rem + 1.5vw, 2.2rem);
+  color: var(--color-ink);
+  margin: 0.2em 0 0.9em;
+}
+.hero-lead { max-width: 46em; font-size: 1.08em; }
+.hero .btn { margin-top: 1rem; }
+
+/* ---------- SECTION HEAD ---------- */
+.section-head, .work-section, .site-footer {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.work-section { padding: clamp(3rem, 5vw, 5rem) 0; position: relative; }
+.section-head { padding-bottom: 1.5rem; position: relative; z-index: 1; }
+.section-head h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem); }
+.section-intro { max-width: 42em; }
+
+/* ---------- SPARKLE ANIMATION (faint glitter effect) ---------- */
+@keyframes sparkle {
+  0%, 100% { opacity: 0.4; filter: blur(48px); }
+  50% { opacity: 0.95; filter: blur(48px) brightness(1.3); }
+}
+
+@keyframes micro-twinkle {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.05); }
+}
+
+/* ---------- AMBIENT DOTS (celestial palette only) ---------- */
+.ambient-dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+.ambient-dot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(48px);
+  opacity: 0.80;
+  animation: driftCloud 20s ease-in-out infinite;
+}
+
+/* Add sparkle effect to every nth dot for visual variety */
+.ambient-dot:nth-child(1),
+.ambient-dot:nth-child(3),
+.ambient-dot:nth-child(5),
+.ambient-dot:nth-child(7),
+.ambient-dot:nth-child(9),
+.ambient-dot:nth-child(11),
+.ambient-dot:nth-child(13),
+.ambient-dot:nth-child(15),
+.ambient-dot:nth-child(17),
+.ambient-dot:nth-child(19),
+.ambient-dot:nth-child(21),
+.ambient-dot:nth-child(23),
+.ambient-dot:nth-child(25),
+.ambient-dot:nth-child(27),
+.ambient-dot:nth-child(29),
+.ambient-dot:nth-child(31),
+.ambient-dot:nth-child(33),
+.ambient-dot:nth-child(35),
+.ambient-dot:nth-child(37),
+.ambient-dot:nth-child(39),
+.ambient-dot:nth-child(41),
+.ambient-dot:nth-child(43),
+.ambient-dot:nth-child(45),
+.ambient-dot:nth-child(47),
+.ambient-dot:nth-child(49) {
+  animation: driftCloud 20s ease-in-out infinite, sparkle 3.2s ease-in-out infinite, micro-twinkle 2.8s ease-in-out infinite;
+}
+
+.ambient-dot:nth-child(2),
+.ambient-dot:nth-child(4),
+.ambient-dot:nth-child(6),
+.ambient-dot:nth-child(8),
+.ambient-dot:nth-child(10),
+.ambient-dot:nth-child(12),
+.ambient-dot:nth-child(14),
+.ambient-dot:nth-child(16),
+.ambient-dot:nth-child(18),
+.ambient-dot:nth-child(20),
+.ambient-dot:nth-child(22),
+.ambient-dot:nth-child(24),
+.ambient-dot:nth-child(26),
+.ambient-dot:nth-child(28),
+.ambient-dot:nth-child(30),
+.ambient-dot:nth-child(32),
+.ambient-dot:nth-child(34),
+.ambient-dot:nth-child(36),
+.ambient-dot:nth-child(38),
+.ambient-dot:nth-child(40),
+.ambient-dot:nth-child(42),
+.ambient-dot:nth-child(44),
+.ambient-dot:nth-child(46),
+.ambient-dot:nth-child(48),
+.ambient-dot:nth-child(50) {
+  animation: driftCloud 20s ease-in-out infinite, sparkle 3.8s ease-in-out infinite 0.4s, micro-twinkle 2.6s ease-in-out infinite 0.5s;
+}
+
+.ambient-dot--rose-quartz {
+  background: radial-gradient(circle, var(--cloud-rose-quartz), transparent 70%);
+  width: clamp(240px, 28vw, 420px);
+  height: clamp(240px, 28vw, 420px);
+}
+.ambient-dot--amethyst {
+  background: radial-gradient(circle, var(--cloud-amethyst), transparent 70%);
+  width: clamp(260px, 30vw, 440px);
+  height: clamp(260px, 30vw, 440px);
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+.ambient-dot--celestine {
+  background: radial-gradient(circle, var(--cloud-celestine), transparent 70%);
+  width: clamp(220px, 26vw, 400px);
+  height: clamp(220px, 26vw, 400px);
+  animation-duration: 17s;
+}
+.ambient-dot--dreamy-pink {
+  background: radial-gradient(circle, var(--cloud-dreamy-pink), transparent 70%);
+  width: clamp(250px, 29vw, 430px);
+  height: clamp(250px, 29vw, 430px);
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+.ambient-dot--dreamy-blue {
+  background: radial-gradient(circle, var(--cloud-dreamy-blue), transparent 70%);
+  width: clamp(230px, 27vw, 410px);
+  height: clamp(230px, 27vw, 410px);
+  animation-duration: 15s;
+}
+.ambient-dot--soft-lavender {
+  background: radial-gradient(circle, var(--cloud-soft-lavender), transparent 70%);
+  width: clamp(270px, 31vw, 450px);
+  height: clamp(270px, 31vw, 450px);
+  animation-duration: 19s;
+}
+.ambient-dot--pale-sky {
+  background: radial-gradient(circle, var(--cloud-pale-sky), transparent 70%);
+  width: clamp(210px, 25vw, 390px);
+  height: clamp(210px, 25vw, 390px);
+  animation-duration: 21s;
+  animation-direction: reverse;
+}
+
+/* ---------- PROJECT ---------- */
+.project { padding: 2rem 0 1rem; position: relative; z-index: 1; }
+.project-header { max-width: 42em; margin-bottom: 1.5rem; }
+.project-title { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem); }
+.project-blurb { font-style: italic; color: var(--color-ink-soft); opacity: 0.8; }
+
+/* ---------- CLOUD FIELD (desktop/tablet floating layout) ---------- */
+.cloud-field {
+  position: relative;
+  width: 100%;
+  min-height: clamp(680px, 100vh, 1000px);
+  margin-top: 1rem;
+}
+
+.photo {
+  position: absolute;
+  display: block;
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.photo:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 10px; border-radius: 50%; }
+
+.photo { width: clamp(220px, 32vw, 400px); height: clamp(220px, 32vw, 400px); z-index: 2; }
+
+.photo-float { position: absolute; inset: 0; transform: rotate(var(--r, 0deg)); }
+.photo-inner { position: absolute; inset: 0; transition: transform 0.2s ease-out; will-change: transform; }
+
+.photo-surface {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: filter 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+  border-radius: 68% 32% 51% 49% / 46% 65% 35% 54%;
+  box-shadow: 0 28px 56px -20px rgba(28, 25, 23, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.35);
+  background-image: radial-gradient(circle at center, transparent 20%, rgba(250, 248, 245, 0.4) 70%, rgba(250, 248, 245, 0.8) 100%);
+  background-blend-mode: multiply;
+}
+
+/* Highly irregular, organic cloud-like border-radius shapes */
+.cloud-field .photo:nth-child(1) .photo-surface { border-radius: 72% 28% 65% 35% / 42% 68% 32% 58%; }
+.cloud-field .photo:nth-child(2) .photo-surface { border-radius: 45% 55% 72% 28% / 68% 42% 58% 32%; }
+.cloud-field .photo:nth-child(3) .photo-surface { border-radius: 82% 18% 55% 45% / 35% 72% 28% 65%; }
+.cloud-field .photo:nth-child(4) .photo-surface { border-radius: 38% 62% 48% 52% / 58% 35% 65% 42%; }
+.cloud-field .photo:nth-child(5) .photo-surface { border-radius: 65% 35% 42% 58% / 48% 62% 38% 52%; }
+.cloud-field .photo:nth-child(6) .photo-surface { border-radius: 55% 45% 68% 32% / 72% 28% 72% 28%; }
+.cloud-field .photo:nth-child(7) .photo-surface { border-radius: 28% 72% 32% 68% / 52% 48% 52% 48%; }
+.cloud-field .photo:nth-child(8) .photo-surface { border-radius: 75% 25% 58% 42% / 38% 65% 35% 62%; }
+.cloud-field .photo:nth-child(9) .photo-surface { border-radius: 42% 58% 45% 55% / 65% 32% 68% 35%; }
+.cloud-field .photo:nth-child(10) .photo-surface { border-radius: 52% 48% 72% 28% / 42% 58% 32% 68%; }
+.cloud-field .photo:nth-child(11) .photo-surface { border-radius: 68% 32% 38% 62% / 55% 45% 55% 45%; }
+.cloud-field .photo:nth-child(12) .photo-surface { border-radius: 35% 65% 52% 48% / 72% 28% 65% 35%; }
+.cloud-field .photo:nth-child(13) .photo-surface { border-radius: 58% 42% 65% 35% / 48% 52% 42% 58%; }
+
+/* ---------- HOVER SCALE & Z-INDEX STAGGER ---------- */
+.photo {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), z-index 0.3s ease;
+}
+
+.photo:nth-child(1) { z-index: 2; }
+.photo:nth-child(2) { z-index: 3; }
+.photo:nth-child(3) { z-index: 4; }
+.photo:nth-child(4) { z-index: 5; }
+.photo:nth-child(5) { z-index: 6; }
+.photo:nth-child(6) { z-index: 7; }
+.photo:nth-child(7) { z-index: 8; }
+.photo:nth-child(8) { z-index: 9; }
+.photo:nth-child(9) { z-index: 10; }
+.photo:nth-child(10) { z-index: 11; }
+.photo:nth-child(11) { z-index: 12; }
+.photo:nth-child(12) { z-index: 13; }
+.photo:nth-child(13) { z-index: 14; }
+
+.photo:hover, .photo:focus-visible {
+  z-index: 100;
+}
+
+.photo:nth-child(1):hover .photo-surface, .photo:nth-child(1):focus-visible .photo-surface { transform: scale(1.18); }
+.photo:nth-child(2):hover .photo-surface, .photo:nth-child(2):focus-visible .photo-surface { transform: scale(1.20); }
+.photo:nth-child(3):hover .photo-surface, .photo:nth-child(3):focus-visible .photo-surface { transform: scale(1.22); }
+.photo:nth-child(4):hover .photo-surface, .photo:nth-child(4):focus-visible .photo-surface { transform: scale(1.24); }
+.photo:nth-child(5):hover .photo-surface, .photo:nth-child(5):focus-visible .photo-surface { transform: scale(1.25); }
+.photo:nth-child(6):hover .photo-surface, .photo:nth-child(6):focus-visible .photo-surface { transform: scale(1.26); }
+.photo:nth-child(7):hover .photo-surface, .photo:nth-child(7):focus-visible .photo-surface { transform: scale(1.27); }
+.photo:nth-child(8):hover .photo-surface, .photo:nth-child(8):focus-visible .photo-surface { transform: scale(1.28); }
+.photo:nth-child(9):hover .photo-surface, .photo:nth-child(9):focus-visible .photo-surface { transform: scale(1.29); }
+.photo:nth-child(10):hover .photo-surface, .photo:nth-child(10):focus-visible .photo-surface { transform: scale(1.30); }
+.photo:nth-child(11):hover .photo-surface, .photo:nth-child(11):focus-visible .photo-surface { transform: scale(1.31); }
+.photo:nth-child(12):hover .photo-surface, .photo:nth-child(12):focus-visible .photo-surface { transform: scale(1.32); }
+.photo:nth-child(13):hover .photo-surface, .photo:nth-child(13):focus-visible .photo-surface { transform: scale(1.33); }
+
+.photo:hover .photo-surface, .photo:focus-visible .photo-surface {
+  filter: saturate(1) blur(0);
+}
+
+/* float keyframes, shared by every photo */
+@keyframes float-a { 0%, 100% { transform: rotate(var(--r,0deg)) translate(0,0); } 50% { transform: rotate(calc(var(--r,0deg) + 3deg)) translate(6px,-22px); } }
+@keyframes float-b { 0%, 100% { transform: rotate(var(--r,0deg)) translate(0,0); } 50% { transform: rotate(calc(var(--r,0deg) - 2deg)) translate(-10px,-16px); } }
+@keyframes float-c { 0%, 100% { transform: rotate(var(--r,0deg)) translate(0,0); } 50% { transform: rotate(calc(var(--r,0deg) + 4deg)) translate(8px,-28px); } }
+.photo-float { animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+
+/* ---------- FIELD VARIANT A (Project I) ---------- */
+.cloud-field--a .photo:nth-child(1){ top:8%; left:4%; --r:-6deg; } .cloud-field--a .photo:nth-child(1) .photo-float{ animation: float-a 13s infinite; animation-delay: 0s; }
+.cloud-field--a .photo:nth-child(2){ top:28%; left:32%; --r:4deg; } .cloud-field--a .photo:nth-child(2) .photo-float{ animation: float-b 15s infinite; animation-delay: 1.2s; }
+.cloud-field--a .photo:nth-child(3){ top:4%; left:60%; --r:-3deg; } .cloud-field--a .photo:nth-child(3) .photo-float{ animation: float-c 12s infinite; animation-delay: .6s; }
+.cloud-field--a .photo:nth-child(4){ top:48%; left:8%; --r:5deg; } .cloud-field--a .photo:nth-child(4) .photo-float{ animation: float-a 16s infinite; animation-delay: 2s; }
+.cloud-field--a .photo:nth-child(5){ top:60%; left:40%; --r:-4deg; } .cloud-field--a .photo:nth-child(5) .photo-float{ animation: float-b 14s infinite; animation-delay: .4s; }
+.cloud-field--a .photo:nth-child(6){ top:32%; left:68%; --r:3deg; } .cloud-field--a .photo:nth-child(6) .photo-float{ animation: float-c 17s infinite; animation-delay: 1.6s; }
+.cloud-field--a .photo:nth-child(7){ top:72%; left:2%; --r:-5deg; } .cloud-field--a .photo:nth-child(7) .photo-float{ animation: float-a 18s infinite; animation-delay: .8s; }
+
+/* ---------- FIELD VARIANT B (Project II) ---------- */
+.cloud-field--b .photo:nth-child(1){ top:12%; left:50%; --r:4deg; } .cloud-field--b .photo:nth-child(1) .photo-float{ animation: float-b 14s infinite; animation-delay: .3s; }
+.cloud-field--b .photo:nth-child(2){ top:2%; left:12%; --r:-5deg; } .cloud-field--b .photo:nth-child(2) .photo-float{ animation: float-a 16s infinite; animation-delay: 1.4s; }
+.cloud-field--b .photo:nth-child(3){ top:38%; left:0%; --r:3deg; } .cloud-field--b .photo:nth-child(3) .photo-float{ animation: float-c 13s infinite; animation-delay: .9s; }
+.cloud-field--b .photo:nth-child(4){ top:54%; left:28%; --r:-4deg; } .cloud-field--b .photo:nth-child(4) .photo-float{ animation: float-b 17s infinite; animation-delay: 2.1s; }
+
+/* ---------- FIELD VARIANT C (Project III) ---------- */
+.cloud-field--c .photo:nth-child(1){ top:4%; left:22%; --r:3deg; } .cloud-field--c .photo:nth-child(1) .photo-float{ animation: float-c 14s infinite; animation-delay: 0s; }
+.cloud-field--c .photo:nth-child(2){ top:28%; left:54%; --r:-4deg; } .cloud-field--c .photo:nth-child(2) .photo-float{ animation: float-a 15s infinite; animation-delay: 1.1s; }
+.cloud-field--c .photo:nth-child(3){ top:18%; left:0%; --r:4deg; } .cloud-field--c .photo:nth-child(3) .photo-float{ animation: float-b 13s infinite; animation-delay: .5s; }
+.cloud-field--c .photo:nth-child(4){ top:50%; left:36%; --r:-3deg; } .cloud-field--c .photo:nth-child(4) .photo-float{ animation: float-c 16s infinite; animation-delay: 1.9s; }
+.cloud-field--c .photo:nth-child(5){ top:62%; left:6%; --r:5deg; } .cloud-field--c .photo:nth-child(5) .photo-float{ animation: float-a 12s infinite; animation-delay: .7s; }
+.cloud-field--c .photo:nth-child(6){ top:38%; left:70%; --r:-5deg; } .cloud-field--c .photo:nth-child(6) .photo-float{ animation: float-b 18s infinite; animation-delay: 2.3s; }
+.cloud-field--c .photo:nth-child(7){ top:70%; left:46%; --r:3deg; } .cloud-field--c .photo:nth-child(7) .photo-float{ animation: float-c 15.5s infinite; animation-delay: .9s; }
+.cloud-field--c .photo:nth-child(8){ top:78%; left:2%; --r:-4deg; } .cloud-field--c .photo:nth-child(8) .photo-float{ animation: float-a 17s infinite; animation-delay: 1.5s; }
+.cloud-field--c .photo:nth-child(9){ top:12%; left:64%; --r:2deg; } .cloud-field--c .photo:nth-child(9) .photo-float{ animation: float-b 16s infinite; animation-delay: .8s; }
+.cloud-field--c .photo:nth-child(10){ top:44%; left:14%; --r:-2deg; } .cloud-field--c .photo:nth-child(10) .photo-float{ animation: float-a 14.5s infinite; animation-delay: 2.2s; }
+.cloud-field--c .photo:nth-child(11){ top:58%; left:68%; --r:4deg; } .cloud-field--c .photo:nth-child(11) .photo-float{ animation: float-c 17.5s infinite; animation-delay: 1.1s; }
+.cloud-field--c .photo:nth-child(12){ top:74%; left:32%; --r:-3deg; } .cloud-field--c .photo:nth-child(12) .photo-float{ animation: float-b 15.5s infinite; animation-delay: 2.7s; }
+.cloud-field--c .photo:nth-child(13){ top:16%; left:80%; --r:5deg; } .cloud-field--c .photo:nth-child(13) .photo-float{ animation: float-a 13.5s infinite; animation-delay: 1.3s; }
+
+/* ---------- FIELD VARIANT D (Project IV) ---------- */
+.cloud-field--d .photo:nth-child(1){ top:6%; left:8%; --r:-4deg; } .cloud-field--d .photo:nth-child(1) .photo-float{ animation: float-b 14s infinite; animation-delay: 0.2s; }
+.cloud-field--d .photo:nth-child(2){ top:24%; left:36%; --r:5deg; } .cloud-field--d .photo:nth-child(2) .photo-float{ animation: float-a 16s infinite; animation-delay: 1s; }
+.cloud-field--d .photo:nth-child(3){ top:12%; left:66%; --r:-3deg; } .cloud-field--d .photo:nth-child(3) .photo-float{ animation: float-c 12.5s infinite; animation-delay: 0.6s; }
+.cloud-field--d .photo:nth-child(4){ top:44%; left:4%; --r:4deg; } .cloud-field--d .photo:nth-child(4) .photo-float{ animation: float-a 15.5s infinite; animation-delay: 1.8s; }
+.cloud-field--d .photo:nth-child(5){ top:56%; left:32%; --r:-5deg; } .cloud-field--d .photo:nth-child(5) .photo-float{ animation: float-b 13.5s infinite; animation-delay: 0.4s; }
+.cloud-field--d .photo:nth-child(6){ top:30%; left:58%; --r:3deg; } .cloud-field--d .photo:nth-child(6) .photo-float{ animation: float-c 17s infinite; animation-delay: 1.6s; }
+.cloud-field--d .photo:nth-child(7){ top:66%; left:12%; --r:-4deg; } .cloud-field--d .photo:nth-child(7) .photo-float{ animation: float-a 18.5s infinite; animation-delay: 0.8s; }
+.cloud-field--d .photo:nth-child(8){ top:68%; left:48%; --r:4deg; } .cloud-field--d .photo:nth-child(8) .photo-float{ animation: float-b 15s infinite; animation-delay: 2.2s; }
+.cloud-field--d .photo:nth-child(9){ top:34%; left:80%; --r:-2deg; } .cloud-field--d .photo:nth-child(9) .photo-float{ animation: float-c 14s infinite; animation-delay: 1.2s; }
+.cloud-field--d .photo:nth-child(10){ top:50%; left:64%; --r:3deg; } .cloud-field--d .photo:nth-child(10) .photo-float{ animation: float-a 16.5s infinite; animation-delay: 2s; }
+.cloud-field--d .photo:nth-child(11){ top:78%; left:34%; --r:-3deg; } .cloud-field--d .photo:nth-child(11) .photo-float{ animation: float-b 15.5s infinite; animation-delay: 1.4s; }
+
+/* ---------- FIELD VARIANT E (Project V) ---------- */
+.cloud-field--e .photo:nth-child(1){ top:8%; left:6%; --r:-5deg; } .cloud-field--e .photo:nth-child(1) .photo-float{ animation: float-a 14s infinite; animation-delay: 0s; }
+.cloud-field--e .photo:nth-child(2){ top:26%; left:34%; --r:4deg; } .cloud-field--e .photo:nth-child(2) .photo-float{ animation: float-b 16s infinite; animation-delay: 1.1s; }
+.cloud-field--e .photo:nth-child(3){ top:6%; left:62%; --r:-3deg; } .cloud-field--e .photo:nth-child(3) .photo-float{ animation: float-c 13s infinite; animation-delay: 0.5s; }
+.cloud-field--e .photo:nth-child(4){ top:46%; left:10%; --r:5deg; } .cloud-field--e .photo:nth-child(4) .photo-float{ animation: float-a 17s infinite; animation-delay: 1.9s; }
+.cloud-field--e .photo:nth-child(5){ top:58%; left:42%; --r:-4deg; } .cloud-field--e .photo:nth-child(5) .photo-float{ animation: float-b 14.5s infinite; animation-delay: 0.3s; }
+.cloud-field--e .photo:nth-child(6){ top:34%; left:68%; --r:3deg; } .cloud-field--e .photo:nth-child(6) .photo-float{ animation: float-c 18s infinite; animation-delay: 1.7s; }
+.cloud-field--e .photo:nth-child(7){ top:66%; left:4%; --r:-4deg; } .cloud-field--e .photo:nth-child(7) .photo-float{ animation: float-a 15.5s infinite; animation-delay: 0.9s; }
+.cloud-field--e .photo:nth-child(8){ top:70%; left:50%; --r:4deg; } .cloud-field--e .photo:nth-child(8) .photo-float{ animation: float-b 13s infinite; animation-delay: 2.3s; }
+.cloud-field--e .photo:nth-child(9){ top:38%; left:78%; --r:-2deg; } .cloud-field--e .photo:nth-child(9) .photo-float{ animation: float-c 15.5s infinite; animation-delay: 1.3s; }
+.cloud-field--e .photo:nth-child(10){ top:54%; left:66%; --r:3deg; } .cloud-field--e .photo:nth-child(10) .photo-float{ animation: float-a 17.5s infinite; animation-delay: 2.1s; }
+.cloud-field--e .photo:nth-child(11){ top:76%; left:36%; --r:-3deg; } .cloud-field--e .photo:nth-child(11) .photo-float{ animation: float-b 16s infinite; animation-delay: 1.5s; }
+.cloud-field--e .photo:nth-child(12){ top:20%; left:46%; --r:5deg; } .cloud-field--e .photo:nth-child(12) .photo-float{ animation: float-c 14.5s infinite; animation-delay: 2.4s; }
+
+/* ---------- FOOTER ---------- */
+.site-footer { padding: clamp(3rem, 5vw, 5rem) 0 3rem; position: relative; }
+
+.footer-nav { display: flex; gap: 1.6rem; margin: 0 0 1.2rem; flex-wrap: wrap; position: relative; z-index: 1; }
+.footer-nav a { font-size: 0.9rem; text-decoration: none; color: var(--color-ink-soft); border-bottom: 1px solid transparent; }
+.footer-nav a:hover { color: var(--color-accent); border-color: currentColor; }
+
+.yvow-credit { font-size: 0.78rem; color: var(--color-ink-soft); opacity: 0.75; margin: 0; position: relative; z-index: 1; }
+.yvow-credit a { color: inherit; text-decoration: underline; }
+
+/* ---------- REVEAL ON SCROLL (progressive enhancement) ---------- */
+.reveal-init { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-in { opacity: 1; transform: none; }
+
+/* ---------- DRIFT VIEWER (LIGHTBOX) ---------- */
+.drift-viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  background: rgba(250, 248, 245, 0.88);
+  backdrop-filter: blur(16px);
+}
+.drift-viewer.is-open { display: flex; }
+body.drift-lock { overflow: hidden; }
+
+.drift-figure { margin: 0; width: min(70vw, 560px); text-align: center; }
+.drift-surface {
+  display: block;
+  width: min(70vw, 560px);
+  height: min(70vw, 560px);
+  margin: 0 auto;
+  border-radius: 54% 46% 58% 42% / 48% 56% 44% 52%;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 50px 110px -30px rgba(28, 25, 23, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.4);
+  transition: opacity 0.22s ease, transform 0.22s ease, filter 0.22s ease;
+}
+.drift-surface.is-drifting { opacity: 0; transform: scale(0.9) translateY(16px); filter: blur(8px); }
+.drift-caption {
+  margin-top: 1.6rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.drift-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule-color);
+  background: rgba(250, 248, 245, 0.9);
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--color-ink);
+}
+.drift-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule-color);
+  background: rgba(250, 248, 245, 0.9);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--color-ink);
+}
+.drift-prev { left: clamp(1rem, 4vw, 4rem); }
+.drift-next { right: clamp(1rem, 4vw, 4rem); }
+.drift-close:hover, .drift-nav:hover { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); }
+
+/* ========================================================================
+   RESPONSIVE
+   ======================================================================== */
+
+/* Mobile: collapse the floating field into a simple, calm flex layout */
+@media (max-width: 767px) {
+  .cloud-field { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.4rem 1.4rem; min-height: auto; padding: 1rem 0 2.5rem; }
+  .photo { position: static !important; }
+  .photo { width: clamp(140px, 40vw, 190px); height: clamp(140px, 40vw, 190px); }
+  .photo-float { animation: none !important; transform: none !important; }
+  .photo-surface { transform: none !important; }
+  .hero-cloud { display: none; }
+
+  /* keep the ambient dot motif but thin it out so mobile stays calm */
+  .ambient-dot { filter: blur(30px); opacity: 0.52; }
+  .ambient-dots .ambient-dot:nth-child(even) { display: none; }
+
+  /* Hover still works on mobile, but scaled down */
+  .photo:nth-child(1):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(2):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(3):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(4):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(5):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(6):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(7):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(8):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(9):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(10):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(11):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(12):hover .photo-surface { transform: scale(1.1); }
+  .photo:nth-child(13):hover .photo-surface { transform: scale(1.1); }
+}
+
+@media (min-width: 768px) {
+  .cloud-field { min-height: clamp(720px, 100vh, 920px); }
+}
+
+@media (min-width: 1024px) {
+  .cloud-field { min-height: clamp(800px, 110vh, 1100px); }
+  .hero { padding-top: clamp(5rem, 8vw, 9rem); }
+}
+
+/* ---------- MOTION PREFERENCES ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .photo-float, .hero-cloud, .ambient-dot { animation: none !important; transform: none !important; }
+  .photo:hover .photo-surface, .photo:focus-visible .photo-surface { transform: none !important; }
+}
